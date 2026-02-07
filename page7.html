@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Operating Permit</title>
+    <style>
+        body { background: #dfe6e9; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; font-family: sans-serif; transition: 0.5s; }
+        .toddler-mode { background: #ffccf2 !important; font-family: "Comic Sans MS", cursive !important; }
+        .id { width: 400px; height: 230px; background: linear-gradient(135deg, #0984e3, #6c5ce7); border-radius: 20px; border: 5px solid white; display: flex; padding: 20px; color: white; box-shadow: 0 15px 30px rgba(0,0,0,0.2); position: relative; gap: 20px; }
+        .photo { width: 110px; height: 140px; background: white; border: 2px solid #333; overflow: hidden; }
+        img { width: 100%; height: 100%; object-fit: cover; }
+        button { padding: 12px 25px; border-radius: 30px; border: none; cursor: pointer; font-weight: bold; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <button onclick="document.body.classList.toggle('toddler-mode')">🍼 TOGGLE TODDLER FILTER</button>
+    <h2 style="margin-top:30px;">14-YEAR-OLD OPERATING PERMIT</h2>
+    <div class="id">
+        <div class="photo"><img src="baby.jpg" alt="[BABY PHOTO]"></div>
+        <div style="font-size: 0.9rem;">
+            <p><strong>NAME:</strong> AARON THE CHILD</p>
+            <p><strong>HEIGHT:</strong> TBD (GROWING)</p>
+            <p><strong>STATUS:</strong> LEGALLY 14</p>
+            <div style="margin-top:20px; border:2px dashed #ffeaa7; padding:5px; transform:rotate(-5deg); text-align:center; color:#ffeaa7;">CERTIFIED SQUIRT</div>
+        </div>
+    </div>
+    <button style="background:#fd79a8; color:white;" onclick="chaosCrack()">🔊 TEST VOICE MATURITY</button>
+    <button style="background:#2d3436; color:white;" onclick="window.location.href='page8.html'">Final Message →</button>
+
+    <script>
+        function chaosCrack() {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const squeak = (time, f1, f2) => {
+                const o = ctx.createOscillator(); const g = ctx.createGain();
+                o.frequency.setValueAtTime(f1, time);
+                o.frequency.exponentialRampToValueAtTime(f2, time + 0.1);
+                g.gain.setValueAtTime(0.1, time); g.gain.exponentialRampToValueAtTime(0.01, time + 0.2);
+                o.connect(g); g.connect(ctx.destination);
+                o.start(time); o.stop(time + 0.2);
+            };
+            squeak(ctx.currentTime, 200, 1500); // Crack 1
+            squeak(ctx.currentTime + 0.2, 400, 1800); // Crack 2
+            squeak(ctx.currentTime + 0.4, 150, 1200); // Crack 3
+            setTimeout(() => alert("VOICE CRACK DETECTED. Critical puberty malfunction."), 600);
+        }
+    </script>
+</body>
+</html>

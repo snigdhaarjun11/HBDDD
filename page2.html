@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>The Card</title>
+    <style>
+        body { background: #1a1a2e; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; perspective: 1500px; font-family: sans-serif; }
+        .card { width: 350px; height: 500px; transform-style: preserve-3d; transition: 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); cursor: pointer; }
+        .card.open { transform: rotateY(-160deg); }
+        .face { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 20px; border: 10px solid white; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 30px; box-sizing: border-box; box-shadow: 0 15px 35px rgba(0,0,0,0.3); }
+        .front { background: #fd79a8; color: white; z-index: 2; }
+        .back { background: #f9f7f1; transform: rotateY(180deg); text-align: center; color: #2d3436; }
+        button { padding: 12px 25px; background: #6c5ce7; color: white; border: none; border-radius: 25px; cursor: pointer; margin-top: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <audio id="m" src="music.mp3" loop></audio>
+    <div class="card" onclick="this.classList.add('open')">
+        <div class="face front"><h1>14</h1><p>Click to open your fate...</p></div>
+        <div class="face back">
+            <h2 style="font-family: serif;">HBD, Squirt!</h2>
+            <p>You're 14. One step closer to being an adult, yet still lightyears away from being as cool as me.</p>
+            <button onclick="window.location.href='page3.html'">To the Cake →</button>
+        </div>
+    </div>
+    <script>if(sessionStorage.getItem('musicStatus') === 'play') document.getElementById('m').play();</script>
+</body>
+</html>

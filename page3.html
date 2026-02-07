@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Make a Wish</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        body { background: #302b63; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; color: white; font-family: sans-serif; }
+        .cake { width: 280px; height: 150px; background: #fab1a0; border-radius: 20px 20px 0 0; position: relative; border-bottom: 12px solid #e17055; margin-top: 40px; }
+        .candle { width: 12px; height: 45px; background: #fd79a8; border-radius: 4px; cursor: grab; position: relative; }
+        .flame { width: 14px; height: 20px; background: #ff7675; border-radius: 50%; position: absolute; top: -15px; animation: flicker 0.1s infinite alternate; cursor: pointer; box-shadow: 0 0 15px orange; }
+        @keyframes flicker { from { transform: scale(1); } to { transform: scale(1.3); } }
+        .bin { display: flex; gap: 8px; margin-top: 40px; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 20px; }
+    </style>
+</head>
+<body>
+    <audio id="m" src="music.mp3" loop></audio>
+    <h1>Drag 14 Candles & Blow Them Out</h1>
+    <div class="cake" ondrop="drop(event)" ondragover="allow(event)"></div>
+    <div class="bin" id="bin"></div>
+    <button id="btn" style="display:none; margin-top:30px; padding:15px 30px; border-radius:30px; border:none; background:#00b894; color:white; font-weight:bold; cursor:pointer;" onclick="window.location.href='page4.html'">Maturity Test →</button>
+    <script>
+        let m = document.getElementById('m');
+        if(sessionStorage.getItem('musicStatus') === 'play') m.play();
+        let done = 0;
+        for(let i=1; i<=14; i++){
+            let c = document.createElement('div'); c.className='candle'; c.id='c'+i; c.draggable=true;
+            c.ondragstart=(e)=>e.dataTransfer.setData("t", e.target.id);
+            let f = document.createElement('div'); f.className='flame';
+            f.onclick=function(){
+                this.style.display='none'; done++;
+                if(done==14){ m.pause(); sessionStorage.setItem('musicStatus','stop'); confetti(); document.getElementById('btn').style.display='block'; }
+            };
+            c.appendChild(f); document.getElementById('bin').appendChild(c);
+        }
+        function allow(e){e.preventDefault();}
+        function drop(e){
+            e.preventDefault(); var d=e.dataTransfer.getData("t"); var n=document.getElementById(d);
+            e.target.appendChild(n); n.style.position='absolute'; n.style.left=(e.clientX - e.target.offsetLeft - 6)+'px'; n.style.top='-40px';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scratch-Off</title>
+    <style>
+        body { background: #fab1a0; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; font-family: sans-serif; }
+        .box { position: relative; width: 350px; height: 120px; background: white; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: bold; color: #d63031; }
+        canvas { position: absolute; top:0; left:0; border-radius:15px; cursor: crosshair; }
+    </style>
+</head>
+<body>
+    <h1>Scratch for your reward...</h1>
+    <div class="box">1 FREE WEEK OF NO ROASTING<canvas id="c" width="350" height="120"></canvas></div>
+    <button style="margin-top:30px; padding:12px 25px; border-radius:20px; border:none; background:#2d3436; color:white; cursor:pointer;" onclick="window.location.href='page7.html'">Official License →</button>
+    <script>
+        const ctx=document.getElementById('c').getContext('2d'); ctx.fillStyle='#b2bec3'; ctx.fillRect(0,0,350,120);
+        let d=false;
+        const scratch=(e)=>{if(!d)return; ctx.globalCompositeOperation='destination-out'; ctx.beginPath(); ctx.arc(e.offsetX,e.offsetY,20,0,6.28); ctx.fill();}
+        document.getElementById('c').onmousedown=()=>d=true; window.onmouseup=()=>d=false;
+        document.getElementById('c').onmousemove=scratch;
+    </script>
+</body>
+</html>
